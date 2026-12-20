@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { aboutFounders } from "@/content/about";
 import {
   OG_IMAGE,
+  ORG_ID,
   ORG_LOGO,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -86,6 +88,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": ORG_ID,
   name: SITE_NAME,
   url: SITE_URL,
   logo: absoluteUrl(ORG_LOGO.url),
@@ -94,6 +97,11 @@ const organizationJsonLd = {
     "@type": "Place",
     name: "Thakur Shyamnarayan Engineering College",
   },
+  founder: aboutFounders.map((founder) =>
+    founder.links.website
+      ? { "@id": `${founder.links.website.replace(/\/$/, "")}/#person` }
+      : { "@type": "Person", name: founder.name },
+  ),
 };
 
 const websiteJsonLd = {

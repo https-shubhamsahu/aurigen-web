@@ -2,6 +2,8 @@
 
 export const SITE_URL = "https://aurigen.tech";
 export const SITE_NAME = "Aurigen";
+/** Shared @id so founders' own sites (shubham-sahu.me worksFor) resolve to this Organization. */
+export const ORG_ID = `${SITE_URL}/#organization`;
 export const SITE_TAGLINE = "Forge builders of intelligent machines";
 
 export const SITE_DESCRIPTION =
