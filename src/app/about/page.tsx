@@ -21,7 +21,7 @@ import { AboutNext } from "@/components/about/AboutNext";
 import { AboutFinalCta } from "@/components/about/AboutFinalCta";
 import { aboutFounders } from "@/content/about";
 import { aboutFaq } from "@/content/faq";
-import { OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/site";
+import { OG_IMAGE, ORG_ID, SITE_NAME, absoluteUrl } from "@/lib/site";
 
 function founderSameAs(links: (typeof aboutFounders)[number]["links"]): string[] {
   return [links.website, links.github, links.linkedin, links.x, links.instagram].filter(
@@ -79,6 +79,7 @@ const aboutPageJsonLd = {
   },
   about: {
     "@type": "Organization",
+    "@id": ORG_ID,
     name: SITE_NAME,
     url: absoluteUrl("/"),
   },
@@ -135,6 +136,7 @@ const founderJsonLd = aboutFounders.map((founder) => {
     image: absoluteUrl(founder.portrait.src),
     worksFor: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE_NAME,
       url: absoluteUrl("/"),
     },
